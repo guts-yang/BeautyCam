@@ -146,7 +146,7 @@ def _inject_css() -> None:
     color:var(--bc-text-secondary);margin:8px 0 0;}
   [data-testid="stColumn"]:has(.bc-has-photo) .bc-mobile-hint{ display:none !important; }
   .block-container{
-    padding-top:0.6rem !important;
+    padding-top:4rem !important;
     padding-left:0.8rem !important;
     padding-right:0.8rem !important;
     padding-bottom:calc(16px + env(safe-area-inset-bottom)) !important;
