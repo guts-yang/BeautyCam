@@ -49,6 +49,10 @@ data/input/*/
 data/output/
 results/
 
+# Optional pretrained inference assets; fetched and SHA256 verified locally.
+models/face_parsing/*.onnx
+models/face_parsing/*.part
+
 # 测试缓存
 .pytest_cache/
 .coverage

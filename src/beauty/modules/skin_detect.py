@@ -5,11 +5,14 @@
     detect_skin(image_bgr: np.ndarray, cfg: Mapping) -> np.ndarray
     BGR uint8 H×W×3 -> 同尺寸 uint8 H×W 掩码，取值 0/255。
 
-输入图像通过数组传入，不维护全局状态、不原地修改输入。
+输入图像通过数组传入，不原地修改输入。默认传统路径不维护全局状态。
 
 YCrCb 候选和可选图割分割后保护五官，再作掩码清理。spatial 控制显式开启的
 固定构图模式，face_locator 独立控制传统预训练 Haar 定位及包资源加载。
 五官参数来自 cfg.features。GT 仅用于离线评测。
+
+backend=bisenet 为显式启用的深度学习实验路径，使用单独配置及校验模型资源。
+该路径仅缓存模型及并发锁，不缓存用户图像，不能计入纯传统课程实现。
 """
 
 from __future__ import annotations
@@ -883,20 +886,28 @@ def detect_skin(image_bgr: np.ndarray, cfg: Mapping[str, Any]) -> np.ndarray:
             or min(image_bgr.shape[:2]) < 1):
         raise ValueError("detect_skin 需要非空 BGR uint8 H×W×3 输入")
     cr_min, cr_max, cb_min, cb_max, enabled, kernel_size, area_ratio = _configuration(cfg)
-    spatial = _spatial_configuration(cfg)
-    locator = _haar_configuration(cfg)
-    features = _feature_configuration(cfg)
-    ycrcb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2YCrCb)
-    mask = cv2.inRange(ycrcb, (0, cr_min, cb_min), (255, cr_max, cb_max))
-    located = None
-    if locator is not None and min(image_bgr.shape[:2]) >= 60 and np.any(mask):
-        locator = dict(locator, features=features)
-        located = _locate_image(image_bgr, locator)
-        if spatial is None and locator["segmentation"] is not None and located[1] is not None:
-            spatial = _face_segmentation(located, locator)
-    if spatial is not None:
-        mask = _spatial_mask(image_bgr, mask, (cr_min, cr_max, cb_min, cb_max), spatial, features)
-    mask = _haar_refine(image_bgr, mask, locator, located)
+    backend = cfg.get("backend", "traditional")
+    if backend == "bisenet":
+        # Opt-in research mode; never substitute a neural model silently.
+        from beauty.face_parser import detect_face_skin
+        mask = detect_face_skin(image_bgr, cfg.get("neural", {}))
+    elif backend == "traditional":
+        spatial = _spatial_configuration(cfg)
+        locator = _haar_configuration(cfg)
+        features = _feature_configuration(cfg)
+        ycrcb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2YCrCb)
+        mask = cv2.inRange(ycrcb, (0, cr_min, cb_min), (255, cr_max, cb_max))
+        located = None
+        if locator is not None and min(image_bgr.shape[:2]) >= 60 and np.any(mask):
+            locator = dict(locator, features=features)
+            located = _locate_image(image_bgr, locator)
+            if spatial is None and locator["segmentation"] is not None and located[1] is not None:
+                spatial = _face_segmentation(located, locator)
+        if spatial is not None:
+            mask = _spatial_mask(image_bgr, mask, (cr_min, cr_max, cb_min, cb_max), spatial, features)
+        mask = _haar_refine(image_bgr, mask, locator, located)
+    else:
+        raise ValueError("skin_detect.backend 必须是 traditional 或 bisenet")
     if not enabled:
         return mask
     if kernel_size > 1:
