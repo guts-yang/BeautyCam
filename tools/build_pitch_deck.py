@@ -28,16 +28,15 @@ PRESENTATION = ROOT / "docs" / "presentation"
 OUT_PATH = PRESENTATION / "BeautyCam-3min.pptx"
 BACKGROUND = {
     1: PRESENTATION / "background-4.png",
-    2: PRESENTATION / "background-2.png",
-    3: PRESENTATION / "background-1.png",
-    4: PRESENTATION / "background-3.png",
+    2: PRESENTATION / "background-1.png",
+    3: PRESENTATION / "background-2.png",
+    4: PRESENTATION / "background-2.png",
     5: PRESENTATION / "background-2.png",
     6: PRESENTATION / "background-2.png",
     7: PRESENTATION / "background-2.png",
     8: PRESENTATION / "background-2.png",
     9: PRESENTATION / "background-3.png",
-    10: PRESENTATION / "background-2.png",
-    11: PRESENTATION / "background-4.png",
+    10: PRESENTATION / "background-4.png",
 }
 
 SLIDE_W = 12192000
@@ -53,96 +52,94 @@ LINE = "E4A898"
 MUTED = "8C746C"
 DIM = "A8928A"
 CARD = "FFFFFF"
-TOTAL_SLIDES = 11
+TOTAL_SLIDES = 10
 _COVERS: dict[Path, io.BytesIO] = {}
 
-# 口播按 STAR 叙事分配，合计由 SPOKEN_SECONDS 汇总，控制在 3 分钟内。
-# 第 1、3 页是 Situation，第 2、4 页是 Task，第 5—8 页是 Action，
-# 第 9—11 页是 Result。
+# 口播按功能平铺，合计由 SPOKEN_SECONDS 汇总，控制在 3 分钟内。
+# 方法名和指标只出现在备注，不进口播。
 NOTES = {
     1: (
-        10,
+        12,
         [
-            "S：老师好，我们做的是焕颜相机。",
-            "常见美颜为了让皮肤变平，常常把眉眼、轮廓和肤色一起处理。",
-            "我们的定位只有一句话：只动该动的皮肤，边缘和暖色留下来。",
+            "老师好，我们做的是焕颜相机。",
+            "常见美颜会把眉眼、轮廓和肤色一起磨平。",
+            "我们只动该动的皮肤，边缘和暖色留下来。",
         ],
         [],
     ),
     2: (
-        26,
-        [
-            "T：先说清楚我们要完成什么，以及谁负责什么。",
-            "廖晨扬 lcy 统筹分工，负责产品架构、GitHub 工作流、Streamlit 前端部署，以及 PPT 和答辩。",
-            "罗皓天 lht 负责自适应肤色检测、图割分割、曝光增强、保边磨皮、频域细节，并完成算法测试与调优。",
-            "刘诗琪 lsq 负责运动模糊复原、色彩增强、白平衡、质量评价、模块测试和实验结果可视化。",
-        ],
-        [],
-    ),
-    3: (
         20,
         [
-            "S：这个痛点具体表现为三件事。",
-            "第一，磨皮如果不分区域，眉眼唇会一起变糊；第二，强度越大不代表效果越好；第三，白平衡过强会把自然暖色拉灰。",
-            "所以我们把目标定成：只磨皮肤，强度有上限，肤色不拉灰。",
+            "我们做了五件事。",
+            "找出皮肤，五官让开；皮肤磨平一点，轮廓还在；暗的地方提亮，不发白；脸色可以暖一点，不把整张图洗灰；照片本来清楚，就不去模糊。",
+            "用的是传统方法，没有训练模型。清晰照片默认不做去模糊。",
         ],
         [
-            "答辩口径：主指标是掩码 IoU、方差下降是否落在 20% 到 40%、边缘保持 EPI。PSNR 和 SSIM 会随模糊升高，不作为磨皮成绩。",
+            "答辩口径：执行顺序是复原、肤色、曝光、平滑、频域、色彩，不是题目列举顺序。清晰照片默认关闭去模糊，放在第 8 页。全程不训练深度学习模型。",
+            "答辩口径：主指标是掩码 IoU、方差下降是否落在 20% 到 40%、边缘保持 EPI。PSNR 和 SSIM 会随模糊升高，不作为磨皮成绩。被问到再用这句，不往下推导。",
+        ],
+    ),
+    3: (
+        15,
+        [
+            "廖晨扬负责页面、演示和答辩。",
+            "罗皓天负责找皮肤、磨皮和提亮。",
+            "刘诗琪负责去模糊、调颜色和核对效果。",
+            "任务改动先测再合进主分支。",
+        ],
+        [
+            "答辩口径：任务记在 Issues，改动用 Pull Request 合入 main。合入前，3.10 和 3.12 都跑单元测试和端到端测试。课程网页由 GitHub Pages 自动发布。",
         ],
     ),
     4: (
-        16,
+        22,
         [
-            "T：七项课程要求，最后收成一条可运行的传统图像处理流水线。",
-            "顺序是复原、肤色、曝光、平滑、频域、色彩，再用指标评价。",
-            "清晰照片默认不复原，全程不训练深度学习模型；验收看的是能运行、效果自然、参数可调、结果可评价。",
-        ],
-        [
-            "答辩口径：执行顺序是复原、肤色、曝光、平滑、频域、色彩，不是题目列举顺序。复原在第 8 页说明，清晰照片默认关闭。",
-        ],
-    ),
-    5: (
-        18,
-        [
-            "A：桌面上点按看原图，再点回看效果。",
-            "技术关键是先圈准：YCrCb 找候选，Haar 定人脸，GrabCut 切开，眉眼唇主动让开，鼻子仍留在皮肤里。",
-            "四十张开发校准样本上，IoU 是 0.75，召回是 0.90。",
+            "桌面上点一下看原图，再点回来。",
+            "皮肤平了，眉眼唇还清楚，鼻子仍当皮肤。",
         ],
         [
             "视频 1：B_desktop_compare.mp4。桌面宽屏上传正脸，点按一次看原图，再点回看效果。角标要能看出效果和原图。H.264、无声、1920×1080、6 到 10 秒。在这个 16:9 框内插入 B_desktop_compare.mp4。",
-            "答辩口径：精确值是 IoU 0.753、召回 0.904。Haar 是 OpenCV 自带的传统级联，不是深度学习，但属于预训练分类器，不能说成零预训练。这 40 张参与过开发校准，没有独立留出集，不要讲成泛化测试。",
+            "答辩口径：按颜色找候选，再把眉眼唇拿开。精确值是 IoU 0.753、召回 0.904。Haar 是 OpenCV 自带的传统级联，不是深度学习，但属于预训练分类器，不能说成零预训练。这 40 张参与过开发校准，没有独立留出集，不要讲成泛化测试。",
+        ],
+    ),
+    5: (
+        22,
+        [
+            "同一张照片，依次动磨皮、亮度、冷暖、红润。",
+            "磨皮停在看起来自然的一档，不是越大越好。",
+            "轮廓还在。",
+        ],
+        [
+            "视频 2：B_desktop_sliders.mp4。同一张照片依次轻推磨皮、亮度、冷暖、红润，每次停约 1 秒。不要拆成四段。在这个 16:9 框内插入 B_desktop_sliders.mp4。第 6、7 页再插入同一段，换页后不会接着播。",
+            "答辩口径：先磨平，再送回一点纹理。高频保留精确值是 1.069，要求区间是 0.70 到 1.30。方差下降宏平均是 25.9%，落在 20% 到 40%。边缘保持精确值：空间域 0.9987，频域 0.9995。口播和幻灯片都不念，被问到再说约 0.999。不要用 PSNR 或 SSIM 评价磨皮，越糊这两个数越高。",
         ],
     ),
     6: (
-        18,
+        16,
         [
-            "A：同一张照片，依次调磨皮、亮度、冷暖和红润。",
-            "双边滤波先平滑，高频只回注约 1.1 倍，把细节送回来；磨皮强度控制在 20% 到 40%。",
-            "结果是方差下降 26%，边缘保持 0.999，不追求越糊越高的 PSNR。",
+            "暗的地方会亮一点，亮的地方不会变成一片白。",
         ],
         [
-            "视频 2：B_desktop_sliders.mp4。同一张照片依次轻推磨皮、亮度、冷暖、红润，每次停约 1 秒。不要拆成四段。在这个 16:9 框内插入 B_desktop_sliders.mp4。第 7 页再插入同一段，换页后不会接着播。",
-            "答辩口径：方差下降宏平均是 25.9%。边缘保持精确值：空间域 0.9987，频域 0.9995。幻灯片记成 0.999。",
+            "在这个 16:9 框内插入 B_desktop_sliders.mp4，与第 5 页同一段。",
+            "答辩口径：按这张图的明暗来提。欠曝提亮约 21% 只来自本批唯一一张平均亮度低于 90 的图。被问到就说明样本量。幻灯片不写这个百分比。过曝像素为 0，指的是这张图输出里亮度大于 250 的比例。",
         ],
     ),
     7: (
         16,
         [
-            "A：亮度用 CLAHE 和自适应伽马，过曝像素压到 0。",
-            "冷暖主要改背景，红润只管皮肤：背景强度 0.6，皮肤 0.3。",
-            "饱和度只补 5%。",
-            "这样既改善光线，也不把脸上的暖色洗掉。",
+            "冷暖主要动背景，红润只加在皮肤上，加得很轻。",
+            "脸上的暖色留下来。",
         ],
         [
-            "在这个 16:9 框内插入 B_desktop_sliders.mp4，与第 6 页同一段。",
-            "答辩口径：欠曝提亮约 21% 只来自本批唯一一张平均亮度低于 90 的图。被问到就说明样本量。幻灯片不写这个百分比。过曝像素为 0，指的是这张图输出里亮度大于 250 的比例。",
+            "在这个 16:9 框内插入 B_desktop_sliders.mp4，与第 5 页同一段。",
+            "答辩口径：冷暖主要改背景，红润只管皮肤。背景强度 0.6，皮肤 0.3。饱和度只补 5%。被问到用这一句停住，不讲参数怎么调。",
         ],
     ),
     8: (
-        12,
+        15,
         [
-            "A：清晰照片默认不复原，避免无故产生振铃。",
-            "手机端也能操作，预览在上，调节在下；同一套参数逻辑从桌面端延伸到移动端。",
+            "本来清楚就不做去模糊，避免越修越怪。",
+            "手机上预览在上、调节在下，还是这四个旋钮。",
         ],
         [
             "视频 3：C_mobile_case.mp4。浏览器设备模式选 iPhone 14 Pro，手机页面居中导出 1920×1080，左右留空。必须看见预览在上、调节在下，并点按一次原图和效果。在这个 16:9 框内插入 C_mobile_case.mp4。",
@@ -150,31 +147,19 @@ NOTES = {
         ],
     ),
     9: (
-        16,
+        18,
         [
-            "R：这些数，用来核对刚才的差异。",
-            "IoU 和召回看圈得准不准，方差看磨得平不平，EPI 看边缘还在不在。",
-            "固定四十张、同一配置、可复现；主观看脸，客观只看平滑、边缘和偏色。",
+            "三句话核对。",
+            "皮肤有没有被圈到；磨完边还在不在；脸色有没有发灰。",
+            "固定一批照片、同一套设置，可以重复看。主观看脸。",
         ],
         [
-            "答辩口径：高频保留精确值 1.069，要求区间是 0.70 到 1.30。不要用 PSNR 或 SSIM 评价磨皮，越糊这两个数越高。40 张没有独立留出集。",
+            "答辩口径：固定四十张、同一配置、可复现。40 张没有独立留出集。主观看脸，客观只看平滑、边缘和偏色。被问到再给数字：IoU 0.753、召回 0.904、方差下降 25.9%、边缘保持约 0.999。",
         ],
     ),
     10: (
-        14,
-        [
-            "R：结果不只是一次 Demo。",
-            "任务记在 Issues，改动用 Pull Request 合入 main。",
-            "合入前，3.10 和 3.12 都跑单元测试和端到端测试。",
-            "课程网页由 GitHub Pages 自动发布。",
-        ],
-        [],
-    ),
-    11: (
         12,
         [
-            "R：架构上，七个模块互不调用，顺序、开关、参数全部配置化。",
-            "焕颜相机的结果可以浓缩成三句话：",
             "磨得干净。边缘还在。肤色还是你的。",
             "谢谢。",
         ],
@@ -407,7 +392,7 @@ def build_cover(prs: Presentation) -> None:
 
 
 def build_three(prs: Presentation, page: int, kicker: str,
-                phrases: list[str], captions: list[str]) -> None:
+                phrases: list[str], captions: list[str]):
     slide = new_slide(prs, page)
     add_text(slide, kicker, 0.8, 0.82, 11.73, 0.46,
              18, ROSE, True, PP_ALIGN.CENTER, "ctr", name="single")
@@ -424,47 +409,33 @@ def build_three(prs: Presentation, page: int, kicker: str,
         add_rect(slide, x + width / 2 - 0.28, 3.22, 0.56, 0.035, ROSE, "decor")
         add_text(slide, captions[index], x + 0.06, 3.36, width - 0.12, 0.46,
                  14, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
+    return slide
 
 
-def build_pipeline(prs: Presentation) -> None:
-    slide = new_slide(prs, 4)
-    add_text(slide, "T｜七项要求，一条流水线", 0.62, 1.45, 12.10, 0.78,
+def build_five(prs: Presentation) -> None:
+    slide = new_slide(prs, 2)
+    add_text(slide, "做了这五件事", 0.62, 1.15, 12.10, 0.72,
              36, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
-    labels = ["M5 复原", "M1 皮肤", "M2 提亮", "M3 磨皮",
-              "M4 细节", "M6 色彩", "M7 评价"]
-    left = 0.58
-    right_margin = 0.58
-    arrow_w = 0.19
-    arrow_gap = 0.14
-    usable = 13.333 - left - right_margin
-    node_w = (usable - 6 * (arrow_w + arrow_gap)) / 7
-    node_h = 1.42
-    y = 3.18
-    size = fit_single_size(labels, node_w, 16, True)
-    for index, label in enumerate(labels):
-        x = left + index * (node_w + arrow_w + arrow_gap)
-        add_round(slide, x, y, node_w, node_h, CARD, "decor", 0.18)
-        if index == 0:
-            add_lines(
-                slide,
-                [(label, size, INK, True), ("默认关", 12, ROSE, False)],
-                x + 0.04, y + 0.24, node_w - 0.08, node_h - 0.40,
-                PP_ALIGN.CENTER, "ctr", "copy")
-        else:
-            add_text(slide, label, x + 0.04, y, node_w - 0.08, node_h,
-                     size, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
-        if index < len(labels) - 1:
-            arrow_x = x + node_w + arrow_gap / 2
-            arrow_y = y + node_h / 2 - 0.055
-            arrow = slide.shapes.add_shape(
-                MSO_SHAPE.RIGHT_ARROW, emu(arrow_x), emu(arrow_y), emu(arrow_w), emu(0.11))
-            fill_shape(arrow, ROSE)
-            hide_line(arrow)
-            arrow.name = "decor"
-    add_text(slide, "顺序是复原、肤色、曝光、平滑、频域、色彩。", 0.8, 5.05, 11.73, 0.42,
-             15, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
-    add_text(slide, "全程传统方法，不训练深度学习模型", 0.8, 5.52, 11.73, 0.42,
-             15, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
+    phrases = ["找出皮肤", "磨平一点", "暗处提亮", "脸色留暖", "清楚就不动"]
+    captions = ["五官让开", "轮廓还在", "亮处不发白", "不把整张图洗灰", "不去模糊"]
+    left = 0.48
+    gap = 0.16
+    width = (13.333 - left * 2 - gap * 4) / 5
+    size = fit_single_size(phrases, width, 26, True)
+    y = 2.22
+    card_h = 2.20
+    for index, phrase in enumerate(phrases):
+        x = left + index * (width + gap)
+        add_round(slide, x, y, width, card_h, CARD, "decor", 0.12)
+        add_text(slide, f"{index + 1:02d}", x, y + 0.28, width, 0.36,
+                 14, ROSE, True, PP_ALIGN.CENTER, "ctr", name="single")
+        add_text(slide, phrase, x + 0.06, y + 0.78, width - 0.12, 0.52,
+                 size, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
+        add_text(slide, captions[index], x + 0.08, y + 1.42, width - 0.16, 0.42,
+                 14, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
+    add_text(slide, "传统方法，没有训练模型。清晰照片默认不做去模糊。",
+             0.6, 5.15, 12.13, 0.46,
+             16, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
 
 
 def feature_slots(count: int) -> tuple[float, float, float, float, float]:
@@ -540,104 +511,65 @@ def build_feature(prs: Presentation, page: int, kicker: str, title: str,
         raise RuntimeError(f"第 {page} 页右侧内容超出安全区：{cursor:.2f} 英寸")
 
 
-def build_score(prs: Presentation) -> None:
-    slide = new_slide(prs, 9)
-    add_text(slide, "R｜这些数，用来核对差异。", 0.7, 0.95, 11.93, 0.78,
-             36, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
-    metrics = [
-        ("0.75", "IoU"),
-        ("0.90", "召回"),
-        ("26%", "方差下降"),
-        ("0.999", "EPI"),
-        ("1.07", "高频保留"),
-    ]
-    left = 0.48
-    gap = 0.16
-    width = (13.333 - left * 2 - gap * 4) / 5
-    size = fit_single_size([item[0] for item in metrics], width, 44, True)
-    for index, (value, label) in enumerate(metrics):
-        x = left + index * (width + gap)
-        add_text(slide, value, x, 2.55, width, 1.05,
-                 size, ROSE, True, PP_ALIGN.CENTER, "ctr", name="single")
-        add_text(slide, label, x, 3.68, width, 0.42,
-                 15, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
-        add_rect(slide, x + width / 2 - 0.22, 4.22, 0.44, 0.03, ROSE, "decor")
-    add_text(slide, "固定 40 张，同一配置，可复现。", 0.8, 5.35, 11.73, 0.46,
+def build_check(prs: Presentation) -> None:
+    slide = build_three(
+        prs, 9, "怎么知道做好了",
+        ["皮肤圈到了", "磨完边还在", "脸色没有发灰"],
+        ["圈的是皮肤", "轮廓还清楚", "没有被洗灰"],
+    )
+    add_text(slide, "固定一批照片，同一套设置，可以重复看。",
+             0.8, 5.15, 11.73, 0.46,
              18, INK, False, PP_ALIGN.CENTER, "ctr", name="single")
-    add_text(slide, "IoU 和召回看圈得准不准，方差看磨得平不平，EPI 看边缘还在不在。",
-             0.7, 4.55, 11.93, 0.46, 14, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
-    add_text(slide, "主观看脸，客观只看平滑、边缘和偏色。", 0.8, 5.95, 11.73, 0.46,
+    add_text(slide, "主观看脸。",
+             0.8, 5.70, 11.73, 0.42,
              16, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
 
 
 def build_team(prs: Presentation) -> None:
-    slide = new_slide(prs, 2)
-    add_text(slide, "T｜分工先说清楚", 0.62, 1.35, 12.10, 0.72,
+    slide = new_slide(prs, 3)
+    add_text(slide, "谁管哪块", 0.62, 1.48, 12.10, 0.72,
              36, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
-    add_text(slide, "产品与工程、检测增强、复原与评价。", 0.8, 2.12, 11.73, 0.36,
-             16, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
 
     members = [
-        ("A  廖晨扬", "guts-yang  ·  lcy",
-         ["统筹分工", "产品架构设计", "GitHub 工作流", "Streamlit 前端部署", "PPT 统筹与答辩"]),
-        ("B  罗皓天", "qixing1227  ·  lht",
-         ["自适应肤色检测", "图割分割优化", "自适应曝光增强", "空间域保边磨皮", "频域细节增强", "算法测试与调优"]),
-        ("C  刘诗琪", "Shiqi0502  ·  lsq",
-         ["运动模糊复原", "图像色彩增强", "白平衡校正", "图像质量评价", "模块测试与验证", "实验结果可视化"]),
+        ("廖晨扬", "guts-yang  ·  lcy", ["页面", "演示", "答辩"]),
+        ("罗皓天", "qixing1227  ·  lht", ["找皮肤", "磨皮", "提亮"]),
+        ("刘诗琪", "Shiqi0502  ·  lsq", ["去模糊", "调颜色", "核对效果"]),
     ]
     left = 0.58
     gap = 0.20
     card_w = (13.333 - left * 2 - gap * 2) / 3
-    card_y = 2.58
-    card_h = 2.96
+    card_y = 2.48
+    card_h = 2.72
     for index, (name, account, duties) in enumerate(members):
         x = left + index * (card_w + gap)
         add_round(slide, x, card_y, card_w, card_h, CARD, "decor", 0.12)
-        add_text(slide, name, x + 0.12, card_y + 0.10, card_w - 0.24, 0.46,
+        add_text(slide, name, x + 0.12, card_y + 0.18, card_w - 0.24, 0.46,
                  22, ROSE, True, PP_ALIGN.CENTER, "ctr", name="single")
-        add_text(slide, account, x + 0.12, card_y + 0.58, card_w - 0.24, 0.32,
+        add_text(slide, account, x + 0.12, card_y + 0.68, card_w - 0.24, 0.32,
                  13, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
         add_lines(
             slide,
-            [(duty, 13, INK, False) for duty in duties],
-            x + 0.12, card_y + 0.96, card_w - 0.24, 1.84,
+            [(duty, 16, INK, False) for duty in duties],
+            x + 0.12, card_y + 1.12, card_w - 0.24, 1.40,
             PP_ALIGN.CENTER, "ctr", "copy")
-    add_text(slide, "lcy 统筹 GitHub 工作流，任务经 Pull Request 合入 main。", 0.8, 5.68, 11.73, 0.36,
-             14, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
-
-
-def build_engineering(prs: Presentation) -> None:
-    slide = new_slide(prs, 10)
-    add_text(slide, "R｜工程套件：结果可以交付", 0.62, 1.55, 12.10, 0.78,
-             40, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
-    add_text(slide, "任务、合入、验证、发布，都留在仓库里。", 0.8, 2.45, 11.73, 0.42,
+    add_text(slide, "任务改动先测再合进主分支。", 0.8, 5.55, 11.73, 0.40,
              16, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
-    tools = ["GitHub Pages", "Issues", "Pull Request", "测试流水线"]
-    tool_gap = 0.22
-    tool_w = (12.10 - tool_gap * 3) / 4
-    for index, tool in enumerate(tools):
-        x = 0.62 + index * (tool_w + tool_gap)
-        add_round(slide, x, 3.55, tool_w, 1.15, CARD, "decor", 0.12)
-        add_text(slide, tool, x + 0.08, 3.55, tool_w - 0.16, 1.15,
-                 16, INK, True, PP_ALIGN.CENTER, "ctr", name="single")
 
 
 def build_close(prs: Presentation) -> None:
-    slide = new_slide(prs, 11, chrome=False)
-    add_text(slide, "七个模块互不调用，开关和参数全部配置化。",
-             0.8, 1.05, 11.73, 0.46, 18, MUTED, False, PP_ALIGN.CENTER, "ctr", name="single")
-    add_rect(slide, 6.05, 1.68, 1.23, 0.045, ROSE, "decor")
+    slide = new_slide(prs, 10, chrome=False)
+    add_rect(slide, 6.05, 1.72, 1.23, 0.045, ROSE, "decor")
     lines = [
         ("磨得干净。", INK),
         ("边缘还在。", INK),
         ("肤色还是你的。", ROSE),
     ]
-    y = 1.95
+    y = 2.05
     for text, color in lines:
         add_text(slide, text, 0.8, y, 11.73, 0.92,
                  44, color, True, PP_ALIGN.CENTER, "ctr", name="single")
         y += 0.92
-    add_text(slide, "谢谢", 0.8, 4.85, 11.73, 0.40,
+    add_text(slide, "谢谢", 0.8, 5.05, 11.73, 0.40,
              16, DIM, False, PP_ALIGN.CENTER, "ctr", name="single")
 
 
@@ -658,42 +590,44 @@ def build() -> Presentation:
     prs.core_properties.category = "三分钟课程答辩"
 
     build_cover(prs)
+    build_five(prs)
     build_team(prs)
-    build_three(
-        prs, 3, "S｜差异有三处",
-        ["只磨皮肤", "强度有上限", "肤色不拉灰"],
-        ["眉眼唇主动让开", "方差落在 20%–40%", "皮肤校正弱于背景"])
-    build_pipeline(prs)
     build_feature(
-        prs, 5, "A｜先把处理范围圈准", "只动皮肤",
-        "YCrCb 找候选，Haar 定人脸，\nGrabCut 切开，眉眼唇让开。\n鼻子仍留在皮肤里。",
-        [("0.75", "IoU"), ("0.90", "召回")],
+        prs, 4, "桌面对比", "只动皮肤",
+        "点一下看原图，再点回来。\n眉眼唇还清楚。\n鼻子仍当皮肤。",
+        [],
         None,
         [("视频 1", "B_desktop_compare.mp4",
           "视频 1 · 桌面宽屏：点按看原图，再点回看效果")])
     build_feature(
-        prs, 6, "A｜空间域加上频率域", "磨皮但不糊",
-        "双边滤波守住边缘，高频只回注 1.1 倍。\n先在空间域磨平，再把细节送回去。",
-        [("26%", "方差下降"), ("0.999", "边缘保持")],
-        "甜区 20%–40%",
+        prs, 5, "同一张照片", "四个旋钮",
+        "磨皮、亮度、冷暖、红润。\n停在看起来自然的一档。\n轮廓还在。",
+        [],
+        None,
         [("视频 2", "B_desktop_sliders.mp4",
           "视频 2 · 同一张照片，依次调节磨皮、亮度、冷暖、红润")])
     build_feature(
-        prs, 7, "A｜光线和颜色分开处理", "提亮不爆，校色不灰",
-        "CLAHE 与自适应伽马负责提亮。\n皮肤强度 0.3，背景按 0.6 校正。",
-        [("0", "过曝像素"), ("0.3", "皮肤白平衡")],
-        "饱和度只补 5%",
+        prs, 6, "亮度", "提亮不发白",
+        "暗的地方会亮一点。\n亮的地方不会变成一片白。",
+        [],
+        None,
         [("视频 2", "B_desktop_sliders.mp4",
-          "视频 2 · 同一段，本页继续放")])
+          "视频 2 · 同一段，本页看提亮")])
     build_feature(
-        prs, 8, "A｜清晰照片不做多余处理", "手机上同样能调",
-        "线性 PSF + 维纳滤波，默认关闭。\n预览在上，调节在下。",
+        prs, 7, "冷暖与红润", "脸色不洗灰",
+        "冷暖主要动背景。\n红润只加在皮肤上，加得很轻。\n脸上的暖色留下来。",
+        [],
+        None,
+        [("视频 2", "B_desktop_sliders.mp4",
+          "视频 2 · 同一段，本页看冷暖和红润")])
+    build_feature(
+        prs, 8, "清楚的照片不动", "手机上也能调",
+        "本来清楚就不做去模糊。\n预览在上，调节在下。\n还是这四个旋钮。",
         [],
         None,
         [("视频 3", "C_mobile_case.mp4",
           "视频 3 · 手机窄屏：预览在上，点按切换原图")])
-    build_score(prs)
-    build_engineering(prs)
+    build_check(prs)
     build_close(prs)
     return prs
 
@@ -798,31 +732,30 @@ def audit(prs: Presentation) -> list[str]:
 
     if total_seconds != SPOKEN_SECONDS:
         errors.append(f"口播合计 {total_seconds} 秒，应为 {SPOKEN_SECONDS} 秒")
-    if slot_count != 4:
-        errors.append(f"播放框 {slot_count} 个，应为 4 个")
-    if caption_count != 4:
-        errors.append(f"视频说明 {caption_count} 条，应为 4 条")
+    if slot_count != 5:
+        errors.append(f"播放框 {slot_count} 个，应为 5 个")
+    if caption_count != 5:
+        errors.append(f"视频说明 {caption_count} 条，应为 5 条")
 
     visible = "\n".join(slide_text)
-    for banned in ("+21", "21%", "倒谱", "霍夫", "零预训练", "Hough"):
+    for banned in ("+21", "21%", "倒谱", "霍夫", "零预训练", "Hough",
+                   "YCrCb", "Haar", "GrabCut", "双边", "CLAHE", "伽马",
+                   "频域", "IoU", "EPI", "PSNR", "SSIM", "方差", "振铃",
+                   "图割", "白平衡", "维纳", "模块互不调用", "流水线"):
         if banned in visible:
             errors.append(f"幻灯片出现了不应展示的表述：{banned}")
-    for required in ("焕颜相机", "只动该动的皮肤。", "分工先说清楚",
-                     "廖晨扬", "罗皓天", "刘诗琪",
-                     "统筹分工", "产品架构设计", "GitHub 工作流",
-                     "Streamlit 前端部署", "PPT 统筹与答辩",
-                     "自适应肤色检测", "图割分割优化", "自适应曝光增强",
-                     "空间域保边磨皮", "频域细节增强", "算法测试与调优",
-                     "运动模糊复原", "图像色彩增强", "白平衡校正",
-                     "图像质量评价", "模块测试与验证", "实验结果可视化",
-                     "只磨皮肤", "强度有上限", "肤色不拉灰", "眉眼唇主动让开",
-                     "顺序是复原、肤色、曝光、平滑、频域、色彩。",
-                     "只动皮肤", "鼻子仍留在皮肤里。", "磨皮但不糊",
-                     "先在空间域磨平，再把细节送回去。",
-                     "CLAHE 与自适应伽马负责提亮。", "0.75", "0.90", "26%", "0.999",
-                     "1.07", "IoU 和召回看圈得准不准",
-                     "工程套件", "GitHub Pages", "Issues",
-                     "Pull Request", "测试流水线",
+    for required in ("焕颜相机", "只动该动的皮肤。", "做了这五件事",
+                     "找出皮肤", "磨平一点", "暗处提亮", "脸色留暖", "清楚就不动",
+                     "五官让开", "轮廓还在", "亮处不发白", "不把整张图洗灰", "不去模糊",
+                     "传统方法，没有训练模型。清晰照片默认不做去模糊。",
+                     "谁管哪块", "廖晨扬", "罗皓天", "刘诗琪",
+                     "找皮肤", "调颜色", "核对效果",
+                     "任务改动先测再合进主分支。",
+                     "只动皮肤", "鼻子仍当皮肤。", "四个旋钮",
+                     "磨皮、亮度、冷暖、红润。", "提亮不发白", "脸色不洗灰",
+                     "手机上也能调", "怎么知道做好了",
+                     "皮肤圈到了", "磨完边还在", "脸色没有发灰",
+                     "固定一批照片，同一套设置，可以重复看。", "主观看脸。",
                      "磨得干净。", "边缘还在。", "肤色还是你的。"):
         if required not in visible:
             errors.append(f"缺少关键文案：{required}")
@@ -841,7 +774,7 @@ def main() -> int:
             print(item)
         return 1
     print(f"已生成 {OUT_PATH}")
-    print(f"{TOTAL_SLIDES} 页，口播 {SPOKEN_SECONDS} 秒，4 个 16:9 播放框")
+    print(f"{TOTAL_SLIDES} 页，口播 {SPOKEN_SECONDS} 秒，5 个 16:9 播放框")
     return 0
 
 
