@@ -54,3 +54,6 @@ results/
 .coverage
 htmlcov/
 .agent
+
+# 答辩演示材料与讲稿：仅作为 Release 附件分发，不入库
+/docs/presentation/
