@@ -57,3 +57,6 @@ htmlcov/
 
 # 答辩演示材料与讲稿：仅作为 Release 附件分发，不入库
 /docs/presentation/
+
+# 个人课程设计报告与配套图：不入库
+/docs/course-reports/
